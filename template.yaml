@@ -1,0 +1,30 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: k8srunasnonroot
+  annotations:
+    description: Enforces that containers must run as a non-root user.
+spec:
+  crd:
+    spec:
+      names:
+        kind: K8sRunAsNonRoot
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package k8srunasnonroot
+
+        violation[{"msg": msg}] {
+          container := input.review.object.spec.containers[_]
+          not has_run_as_non_root(container)
+          msg := sprintf("Container %v is not running as non-root", [container.name])
+        }
+
+        has_run_as_non_root(container) {
+          container.securityContext.runAsNonRoot == true
+        }
+
+        has_run_as_non_root(container) {
+          not container.securityContext.runAsNonRoot
+          input.review.object.spec.securityContext.runAsNonRoot == true
+        }
