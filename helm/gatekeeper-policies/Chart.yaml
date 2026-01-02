@@ -1,0 +1,15 @@
+apiVersion: v2
+name: gatekeeper-policies
+description: A Helm chart for deploying OPA Gatekeeper ConstraintTemplates and Constraints
+type: application
+version: 1.0.0
+appVersion: "1.0"
+keywords:
+  - security
+  - governance
+  - kubernetes
+  - gatekeeper
+  - opa
+maintainers:
+  - name: Mohamed HMAMOUCH
+    email: muhammad23dz@github.com
